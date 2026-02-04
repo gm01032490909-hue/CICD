@@ -6,21 +6,32 @@ on:
 
 jobs:
   print:
-    # Changed 'run-on' to 'runs-on' (common typo!)
     runs-on: ubuntu-latest
     steps:
       - name: Print hello world
         run: echo "HELLO FROM MY PIPLINE :)"
 
-  print2:
-    runs-on: ubuntu-latest
-    steps:
-      - name: print job2
-        env:
-          hello: "hello Gamal"
-          pass: 55
-        # continue-on-error: true means if this fails, the whole workflow won't stop
-        continue-on-error: true
-        # In Linux/Ubuntu runners, use $NAME to access env variables
-        run: echo "$hello : $pass"
+  # print2:
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     contents: write
+  #   steps:
+  #     - name: Checkout Code
+  #       uses: actions/checkout@v4
+
+  #     - name: print job2
+  #       id: step_two
+  #       env:
+  #         hello: "hello Gamal"
+  #         pass: 5
+  #       run: echo "$hello : $pass"
+  #       continue-on-error: true
         
+  #     - name: Comment on Error
+  #       # This only runs if a previous step failed
+  #       if: failure()      
+  #       uses: peter-evans/commit-comment@v3
+  #       with:
+  #         body: |
+  #           ❌ **Error in Pipeline**
+  #           The job `print2` failed. Please check your variables or syntax!  
